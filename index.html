@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>틀린그림 돋보기</title>
+<meta name="description" content="틀린그림찾기 화면을 사진으로 찍으면 다른 곳 후보를 번호로 알려드려요.">
+<meta name="theme-color" content="#F4F2FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14121F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="틀린그림 돋보기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="틀린그림 돋보기">
+<meta property="og:description" content="사진 한 장으로 다른 곳 찾기">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <button type="button" id="back" class="back" aria-label="뒤로 가기" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <h1>틀린그림 돋보기</h1>
+</header>
+
+<main>
+<noscript><p>이 앱은 JavaScript가 필요해요.</p></noscript>
+
+<section id="intro" class="intro">
+  <strong>사진 한 장이면 다른 곳을 골라 드려요</strong>
+  <ol>
+    <li>두 그림이 모두 나오게, 화면이 꽉 차게 찍어요.</li>
+    <li>번호 순서대로 확인해요. 앞 번호일수록 가능성이 높아요.</li>
+    <li>헷갈리면 <b>깜빡 보기</b>를 켜세요. 다른 곳이 깜빡거려요.</li>
+  </ol>
+  <p>조명이 비치면 잘못 짚을 수 있어요. 살짝 비스듬히 서서 반사를 피해 주세요. 사진은 이 휴대폰 안에서만 처리되고 저장하지 않아요.</p>
+  <div class="intro-actions">
+    <button type="button" id="again" hidden>방금 결과 다시 보기</button>
+    <button type="button" id="install" hidden>홈 화면에 앱으로 설치하기</button>
+    <p id="iosHint" hidden>Safari 공유 버튼에서 “홈 화면에 추가”를 누르면 앱처럼 쓸 수 있어요.</p>
+    <button type="button" id="share">앱 공유하기</button>
+    <a href="privacy.html">개인정보 처리방침</a>
+  </div>
+</section>
+
+<div id="status" role="status"></div>
+
+<section id="result" hidden>
+  <div class="row">
+    <button type="button" id="mNum" aria-pressed="true">번호 보기</button>
+    <button type="button" id="mFlick" aria-pressed="false">깜빡 보기</button>
+    <button type="button" id="mRaw" aria-pressed="false">표시 끄기</button>
+  </div>
+  <div id="viewWrap"><canvas id="view" tabindex="0" aria-label="왼쪽 그림. 번호를 누르면 확대해요"></canvas><div id="side" hidden></div></div>
+  <div id="zoom" hidden>
+    <div class="pairhead"><span>왼쪽</span><span>오른쪽</span></div>
+    <canvas id="zc"></canvas>
+    <div class="row"><button type="button" id="ok">찾았어요</button><button type="button" id="no">여긴 같아요</button></div>
+  </div>
+  <div id="list"></div>
+  <div class="row"><button type="button" id="more">후보 더 보기</button></div>
+</section>
+
+<section id="manual" hidden>
+  <p class="manual-help">사진에서 <b>왼쪽 그림</b>을 손가락으로 끌어 네모로 감싸 주세요.</p>
+  <canvas id="pickc"></canvas>
+</section>
+<div class="row" id="manualRow" hidden><button type="button" id="manualBtn">그림 영역 직접 지정</button></div>
+</main>
+
+<nav class="bar" aria-label="사진 넣기">
+  <label class="btn main">사진 찍기<input id="cam" type="file" accept="image/*" capture="environment"></label>
+  <label class="btn">앨범<input id="alb" type="file" accept="image/*"></label>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
+
+<script src="core.js"></script>
+<script src="job.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

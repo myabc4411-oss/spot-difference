@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "틀린그림 돋보기 – 사진으로 다른 곳 찾기",
+  "short_name": "틀린그림 돋보기",
+  "description": "틀린그림찾기 화면을 사진으로 찍으면 다른 곳 후보를 번호로 알려드려요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14121F",
+  "theme_color": "#14121F",
+  "categories": ["entertainment", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
